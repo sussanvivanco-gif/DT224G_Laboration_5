@@ -25,35 +25,60 @@ const deleteHistoryButton = document.querySelector("#delete");
 let errors = [];
 
 //Skapar en function.
+
+
 /*function onSubmit()*/
 form.addEventListener("submit", function(event) {
-event.preventDefault();
+    event.preventDefault();
 
-//Läs in värde från formulär
-//Array för felmeddelande
+    //När felmeddelande är återställd samt återställd border
+    errors = [];
+    
+    fullnameInput.style.border = "1px solid #ccc";
+    emailInput.style.border = "1px solid #ccc";
+    phoneInput.style.border = "1px solid #ccc";
 
-if(fullnameInput.value === "") {
-    errors.push("Ange ditt fullständiga namn");
-    document.querySelector("#fullname").computedStyleMap.border = (2px solid red);
-}
+    //Läs in värde från formulär
+    //Array för felmeddelande
+    if(fullnameInput.value === "") {
+        errors.push("Ange ditt fullständiga namn");
+        fullnameInput.style.border = "2px solid red";
+    }
 
-if(emailInput.value === ""){
-errors.push("Ange din e-postadress");
-}
+    if(emailInput.value === ""){
+    errors.push("Ange din e-postadress");
+    emailInput.style.border = "2px solid red";
+    }
 
-if(phoneInput.value === ""){
-errors.push("Ange ditt telefonnummer");
-}
+    if(phoneInput.value === ""){
+    errors.push("Ange ditt telefonnummer");
+    phoneInput.style.border = "2px solid red";
+    }
 
-errors.forEach(error =>{
-const LiEl = document.createElement("li");
-const textNode =document.createTextNode(error);
+    // Lägger till felmeddelande som lista
+    errors.forEach(error =>{
+    const LiEl = document.createElement("li");
+    const textNode =document.createTextNode(error);
 
-LiEl.appendChild(textNode);
-errorList.appendChild(LiEl);
-});
+    LiEl.appendChild(textNode);
+    errorList.appendChild(LiEl);
+    });
 
+    //Nytt
+    const history = {
+        fullname: fullnameInput.value,
+        email: emailInput.value,
+        phone: phoneInput.value,
+        font: fontSelect.value
+    }
+
+    const historyJSON = JSON.stringify(history);
+
+    localStorage.setItem("history", historyJSON);
+
+    saveHistory();
 })
+
 
 // Array som innehåller sparade studentkort
 let history = [];
@@ -65,7 +90,7 @@ let history = [];
 function validateForm() {
 // Kontrollera formulärets obligatoriska fält
 
-// Visa eventuella felmeddelanden
+// Visa eventuella felmeddelandens
 
 // Returnera resultatet (true eller false) av valideringen
 }
@@ -99,8 +124,45 @@ function createStudentCard() {
 * Sparar historiken i localStorage.
 */
 function saveHistory() {
-// Spara history i localStorage
+    // Spara history i localStorage
+
+    const historyJSON = localStorage.getItem("history");
+    console.log(historyJSON);
+
+    const history = JSON.parse(historyJSON);
+
+    if (history === null) {
+        return;
+    }
+
+    historySection.textContent = `
+        Namn: ${history.fullname}
+        E-post: ${history.email}
+        Telefon: ${history.phone}
+        Typsnitt: ${history.font}
+    `;
 }
+
+ saveHistory();
+
+ /*historySection.innerHTML = "";
+
+const nameP = document.createElement("p");
+nameP.textContent = `Namn: ${history.fullname}`;
+
+const emailP = document.createElement("p");
+emailP.textContent = `E-post: ${history.email}`;
+
+const phoneP = document.createElement("p");
+phoneP.textContent = `Telefon: ${history.phone}`;
+
+const fontP = document.createElement("p");
+fontP.textContent = `Typsnitt: ${history.font}`;
+
+historySection.appendChild(nameP);
+historySection.appendChild(emailP);
+historySection.appendChild(phoneP);
+historySection.appendChild(fontP);*/
 
 
 /**
@@ -165,4 +227,4 @@ function deleteHistory() {
 
 
 // När sidan laddas:
-// - läs in och visa eventuell tidigare historik
+// - läs in och visa eventuell tidigare historik 
