@@ -29,13 +29,12 @@ let errors = [];
 form.addEventListener("submit", function(event) {
 event.preventDefault();
 
-
 //Läs in värde från formulär
-
 //Array för felmeddelande
 
 if(fullnameInput.value === "") {
-errors.push("Ange ditt fullständiga namn");
+    errors.push("Ange ditt fullständiga namn");
+    document.querySelector("#fullname").computedStyleMap.border = (2px solid red);
 }
 
 if(emailInput.value === ""){
